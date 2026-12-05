@@ -1,30 +1,24 @@
-#!/bin/bash
-
-# ==========================================
-#   ChronoBackup Pro - Automated Backup CLI
-# ==========================================
-
-# --- Configuration ---
+#  Configuration 
 SOURCE_DIR="./my_data"
 BACKUP_DIR="./backups"
 LOG_FILE="./backup.log"
 MAX_BACKUPS=5  # Keep only the last 5 backups
 
-# --- Terminal Colors ---
+#  Terminal Colors 
 GREEN='\033[0;32m'
 RED='\033[0;31m'
 YELLOW='\033[1;33m'
 CYAN='\033[0;36m'
 NC='\033[0m' # No Color
 
-# --- Function 1: Write activity to log file ---
+#  Function 1: Write activity to log file 
 log_message() {
     local TYPE=$1
     local MSG=$2
     echo "[$(date +"%Y-%m-%d %H:%M:%S")] [$TYPE] $MSG" >> "$LOG_FILE"
 }
 
-# --- Function 2: Create a new backup ---
+#  Function 2: Create a new backup 
 create_backup() {
     echo -e "${CYAN}--- Starting New Backup ---${NC}"
     
@@ -66,7 +60,7 @@ create_backup() {
     fi
 }
 
-# --- Function 3: Auto-delete old backups ---
+#  Function 3: Auto-delete old backups 
 cleanup_old_backups() {
     TOTAL_BACKUPS=$(ls -1 "$BACKUP_DIR"/backup_*.tar.gz 2>/dev/null | wc -l)
     
@@ -80,7 +74,7 @@ cleanup_old_backups() {
     fi
 }
 
-# --- Function 4: Restore from a backup ---
+#  Function 4: Restore from a backup 
 restore_backup() {
     echo -e "${CYAN}--- Available Backups ---${NC}"
     
@@ -113,7 +107,7 @@ restore_backup() {
     fi
 }
 
-# --- Function 5: View activity logs ---
+#  Function 5: View activity logs 
 view_logs() {
     echo -e "${CYAN}--- Recent Activity Logs ---${NC}"
     if [ -f "$LOG_FILE" ]; then
@@ -123,7 +117,7 @@ view_logs() {
     fi
 }
 
-# --- Main Menu Loop ---
+#  Main Menu Loop 
 while true; do
     echo ""
     echo -e "${CYAN}=========================================${NC}"
